@@ -1,0 +1,45 @@
+// Payroll Calculator
+// This program reads employee data from a file and calculates
+// total salary, overtime pay, taxes, and net salary.
+// Language: C++
+// Concepts used: structs, file I/O, loops, conditional logic
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+struct employeetype {
+​string Employeename;
+​int Hoursworked;
+​int overtime;
+​double taxes;
+​double hourlypayment;
+​double Netsalary;
+​double Totalsalary;
+};
+int main() {
+​employeetype employees[10];
+​ifstream infile("employees.txt");
+ 
+​for (int i = 0; i < 10; i++) {
+​​infile >> employees[i].Employeename >> employees[i].Hoursworked >> employees[i].hourlypayment;
+​​if (employees[i].Hoursworked > 40) {
+​​​employees[i].overtime = employees[i].Hoursworked - 40;
+​​​employees[i].Totalsalary = 40 * employees[i].hourlypayment + employees[i].overtime * employees[i].hourlypayment * 1.5;
+​​}
+ 
+​​else {
+​​​employees[i].Totalsalary = employees[i].Hoursworked * employees[i].hourlypayment;
+​​​employees[i].overtime = 0;
+​​}
+​​employees[i].taxes = employees[i].Totalsalary * 8 / 100;
+​​employees[i].Netsalary = employees[i].Totalsalary - employees[i].taxes;
+​​cout << "Employees name   " << employees[i].Employeename << endl;
+​​cout << "Overtime  " << employees[i].overtime << endl;
+​​cout << "Hours worked   " << employees[i].Hoursworked << endl;
+​​cout << "Taxes paid   " << employees[i].taxes << endl;
+​​cout << "Net salary   " << employees[i].Netsalary << endl;
+​}
+​return 0;
+ 
+ 
+}
